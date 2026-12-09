@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed prime is 3. At p = 3 the reported value 3 satisfies 3 ≤ 4, despite the wording of the status bullet on PDF p. 19.",
+      "clause": "odd-primes-and-primitive-elements",
+      "conclusion": "The upper bound is required for the code attached to each such generator. Replacing α by α^u with u coprime to p³−1 permutes the coset indices by multiplication by u and preserves distance.",
+      "definitions": "GaloisField p 3 models the cubic extension of ZMod p. Its nonzero elements form a cyclic group of order p³−1, and the order equation selects the generators.",
+      "dependencies": "Use the finite-field setup of §II.A, Theorem 1 in §II.C and the primitive-element input in Appendix A.",
+      "hypotheses": "Primality rules out composite p. The condition 2 < p selects the odd primes, and the full-order condition is the primitive input required in Appendix A.",
+      "nonvacuity": "Every finite field has a cyclic nonzero multiplicative group, so full-order α exist for every prime in the domain.",
+      "quantifiers": "The target universally quantifies over p with primality and 2 < p, then all α of full multiplicative order in the cubic extension at that p.",
+      "scope_and_credit": "Kulhandjian and Hanzo pose the odd-prime upper bound in Conjecture 25. Their construction in §II.C and Appendix A permits any primitive element.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p = 3, the cyclic indices are 0 through 12. Each block has 13 coordinates and both blocks use the same cyclic order.",
+      "clause": "projective-plane-and-pauli-space",
+      "conclusion": "Pauli p describes the entire length-n Pauli exponent space with two base-field exponents per position.",
+      "definitions": "The index is the cyclic quotient of the multiplicative group of the cubic extension by the nonzero base-field scalars. The two function coordinates represent Z and X exponents.",
+      "dependencies": "Section II.B Eq. (1) gives the projective-plane size. Sections II.C and II.E fix cyclic indexing and the Pauli representation.",
+      "hypotheses": "The specialization q = p and d = 2 gives θ₂(p) = 1+p+p². Primality ensures the alphabet ZMod p is the base field.",
+      "nonvacuity": "The field and cyclic index set exist for every admitted p, and the ambient Pauli space has dimension 2n over the base field.",
+      "quantifiers": "For each p, the code uses every index in Fin(p²+p+1) and a full pair of functions on that index set over ZMod p.",
+      "scope_and_credit": "The ambient space comes from the source construction at q = p and d = 2. Prime powers with extension degree greater than one and higher projective dimensions lie outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 3 the trace of the identity is 3 = 0. Thus tauH at i = 0 is 1, although the printed Appendix A example displays 0 at that position.",
+      "clause": "singer-trace-indicator",
+      "conclusion": "The vector tauH is the first column of the point–hyperplane incidence circulant specified by the zero-trace predicate.",
+      "definitions": "The portal's trace is the field trace from the cubic extension to the prime field. The Lean conditional gives an indicator valued in ZMod p.",
+      "dependencies": "Definition 1, Theorem 1 and Appendix A step 2 identify the trace and the hyperplane indicator.",
+      "hypotheses": "The scalar α^n generates the nonzero base-field scalars, so shifting the exponent by n multiplies the trace by a nonzero base-field element.",
+      "nonvacuity": "A finite-field trace is a nonzero linear map to the base field. Its kernel has dimension two and gives p+1 projective points.",
+      "quantifiers": "For a fixed admissible p and α the trace test is made for every index i, using its representative i.val in the range from zero to n−1.",
+      "scope_and_credit": "The source formulas govern the indicator. The worked-example inconsistency at PDF p. 28 has no effect on the definition fixed in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since n is odd, doubling permutes the cyclic indices, including i = 0. At p = 3 the printed supports also fail the relation tauQ(i) = tauH(2i mod 13).",
+      "clause": "formal-quadric-trace-indicator",
+      "conclusion": "The function tauQ is the base-field indicator for the formal quadric and supplies its circulant first column.",
+      "definitions": "The formal quadric is the trace-zero locus of squared extension-field representatives. Squaring α^i gives the exponent 2 times i.val.",
+      "dependencies": "The correspondence uses §II.D Definition 2, §V.A step 2 and the odd-characteristic branch of Appendix A step 3.",
+      "hypotheses": "The characteristic is odd, so the paper's parameter ξ equals 2. Exponent reduction modulo p³−1 is valid by the order of α.",
+      "nonvacuity": "Doubling is invertible modulo n, so the formal quadric indicator has p+1 nonzero entries, as does the hyperplane indicator.",
+      "quantifiers": "For each admitted generator the construction evaluates the square-trace criterion at every cyclic index.",
+      "scope_and_credit": "The formal trace-of-square quadric is Kulhandjian and Hanzo's input here. The Arasu–Pott comparison in §IV.E is a distinct research question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column zero the circulant entry is its defining indicator at row i. Fin subtraction wraps all negative index differences modulo n.",
+      "clause": "ordered-circulant-blocks",
+      "conclusion": "The two check blocks have n rows and n columns each, with Z block A and X block B = MQ A.",
+      "definitions": "Matrix.circulant uses the difference i−j in Fin n. A uses tauH and MQ uses tauQ, and B stores their product in the declared order MQ times A.",
+      "dependencies": "Section V.A steps 1–3 specify the check blocks. Appendix A step 4 and Mathlib Matrix.circulant_apply give the same first-column convention.",
+      "hypotheses": "The incidence and quadric indicators are taken in ZMod p, so a matrix product entry is computed by summing products in characteristic p.",
+      "nonvacuity": "The matrices are determined from actual indicator functions on the nonempty, finite index group for every allowed p.",
+      "quantifiers": "All three blocks are determined for each allowed p and α, and their row and column indices range over the same finite cyclic group.",
+      "scope_and_credit": "The canonical V1 construction in §V supplies the check matrix. Section IV discusses several alternative constructions outside this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficient vector puts zero in the row space, while the zero Pauli vector also centralizes every stabilizer.",
+      "clause": "stabilizer-and-symplectic-centralizer",
+      "conclusion": "The Lean set centralizer is the symplectic orthogonal S⊥. On the rows its zero pairing states the source equation z Hxᵀ = x Hzᵀ.",
+      "definitions": "A common coefficient vector gives the pair (cA,cB). The signed pairing on (z,x) and (z′,x′) is z·x′−x·z′.",
+      "dependencies": "Use Eq. (3) of §II.E for the pairing, Lemma 5 for isotropy, and §V.A step 4 together with Lemma 8 for the stabilizer and logical space.",
+      "hypotheses": "The same coefficients multiply both blocks of H. Linearity makes testing every stabilizer equivalent to testing each row of H.",
+      "nonvacuity": "The cancellation lemma supplies isotropy for this H. In the prime plane the rank formula gives k = p(p+1)/2 > 0, so S⊥/S has positive dimension.",
+      "quantifiers": "Stabilizer membership allows every row-coefficient vector c, and centralizer membership tests the pairing with every vector in that row space.",
+      "scope_and_credit": "The source defines this symplectic row-space construction. The ordinary matrix right kernel in the upstream argument provides a separator and is a separate linear space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A position with both components nonzero contributes once. The zero vector has weight zero and belongs to the stabilizer.",
+      "clause": "pauli-support-weight",
+      "conclusion": "The filter gives the Pauli weight used by the source's centralizer-distance formula and the bound p+1.",
+      "definitions": "The support is the union of the supports of the two exponent functions. The Lean disjunction performs the coordinate union.",
+      "dependencies": "The Pauli convention is stated in §VII.G, PDF p. 19, and the distance uses this weight in §V.A, PDF p. 11.",
+      "hypotheses": "A position contributes when either base-field exponent is nonzero. The weight is an ordinary natural cardinality.",
+      "nonvacuity": "The finite coordinate set always has a well-defined cardinality filter. With one nonzero coordinate in each component at the same position the computed weight is one.",
+      "quantifiers": "The support test is evaluated at every code position for each Pauli vector, followed by the cardinality of the resulting finite set.",
+      "scope_and_credit": "The source also discusses two-block Hamming weight in §VII.G and Remark 32. That separate weight counts each block's support individually.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive upper bound permits distance below p+1, including the paper's p = 3 example. The p = 7 and p = 11 cutoff values for the target are 8 and 12.",
+      "clause": "nonstabilizer-witness-upper-bound",
+      "conclusion": "A vector in S⊥ outside S of weight at most p+1 is equivalent to d_min ≤ p+1. A minimum-weight representative supplies the converse.",
+      "definitions": "The set of logical representatives is the centralizer with the stabilizer removed. The least Pauli weight on that finite set is the minimum distance.",
+      "dependencies": "Use §V.A's finite minimum definition and the numbered Conjecture 25 on PDF p. 19. The pinned TrureTuring claim and result provide the formal solution.",
+      "hypotheses": "Use the canonical field, trace indicators and check blocks from the preceding clauses. The proposition also explicitly requires that its witness be outside the stabilizer.",
+      "nonvacuity": "The code has positive logical dimension for each p. The fixed upstream proof also directly exhibits an element of S⊥ outside S in every case.",
+      "quantifiers": "For every admissible p and α, the existential witness may depend on both and must meet all three conditions simultaneously.",
+      "scope_and_credit": "Kulhandjian and Hanzo state this upper bound. TrureTuring proves it separately. Conjecture 27 at p ≥ 5 asks for the lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4c030b0d31962ac1a891609972ccabf1d18d6ae71af639178bacd3acb0a648f",
+  "repository": "lean4human/L4H-20261209-095050-F17A-KulhandjianHanzoSingerQuadricDistance25",
+  "reviewer_operation": "site-review-40MPwHlst4iKiYltlVNQXJwVJKEX0DUtxNch4_cP4Qk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered Conjecture 25 in arXiv:2610.02392v1 PDF p. 19 asks for the upper bound at every odd prime in the projective-plane code constructed in §V.A. Sections II.A–E and Appendix A fix the primitive element, cubic trace, Pauli convention and first-column circulants. In either portal language and the frozen manuscript, the Lean target encodes these hypotheses and the existence of a nonstabilizer centralizer vector of Pauli weight at most p+1. Generator choice acts by simultaneous permutation of cyclic coordinates because α^n is a base-field scalar and every generator change multiplies the indices by a unit modulo n. Positive logical dimension and finite support make the minimum and witness formulations equivalent. The p = 3 status bullet mislabels a case that satisfies the literal inequality, and the printed Appendix A vectors conflict with its trace formulas. The equality language in the abstract and conclusion is tracked together with the separate lower-bound conjecture. The fixed TrureTuring result proves the full numbered upper bound under the same definitions and receives separate solution credit.",
+  "source_digest": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be",
+  "target_id": "proposition"
+}
