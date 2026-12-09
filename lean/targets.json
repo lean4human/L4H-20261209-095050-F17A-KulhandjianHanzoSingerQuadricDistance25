@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095050-F17A-KulhandjianHanzoSingerQuadricDistance25",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$ and every primitive $\\alpha\\in\\mathbb F_{p^3}^{\\times}$, does the Singer–quadric stabilizer code $\\mathcal Q(p,2)$ constructed using $\\alpha$ satisfy\n$$\nd_{\\min}(\\mathcal Q(p,2))\\le p+1?\n$$\nEquivalently, with $S$ the stabilizer row space, there exists a Pauli vector $v\\in S^{\\perp_{\\mathrm{sym}}}\\setminus S$ of Pauli weight at most $p+1$.",
+          "title": "Kulhandjian–Hanzo Conjecture 25 on the distance of odd-prime Singer–quadric qudit codes",
+          "value": "The bound gives a nontrivial logical Pauli operator of controlled weight for the entire odd-prime projective-plane family. Together with a matching lower bound it determines the minimum distance, as at p = 7 using Theorem 28 of the preprint."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$ 和每个本原元 $\\alpha\\in\\mathbb F_{p^3}^{\\times}$，用 $\\alpha$ 构造的 Singer–二次曲面稳定子码 $\\mathcal Q(p,2)$ 是否满足\n$$\nd_{\\min}(\\mathcal Q(p,2))\\le p+1?\n$$\n等价地，设 $S$ 为稳定子行空间，是否存在 Pauli 向量 $v\\in S^{\\perp_{\\mathrm{sym}}}\\setminus S$，其 Pauli 重量至多为 $p+1$？",
+          "title": "奇素数 Singer–二次曲面量子稳定子码的距离（Kulhandjian–Hanzo 猜想 25）",
+          "value": "这个上界为整个奇素数射影平面码族提供了重量受控的非平凡逻辑 Pauli 算符。结合匹配的下界即可确定最小距离，例如 p = 7 时可结合预印本的定理 28。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Kulhandjian",
+          "Lajos Hanzo"
+        ],
+        "locator": "Section VII, PDF p. 19, Conjecture 25 (“Flagship distance, original”). 第 VII 节，PDF 第 19 页，猜想 25（“Flagship distance, original”）。",
+        "path": "README.md",
+        "prior_credit": "Kulhandjian and Hanzo state the uniform upper bound in Conjecture 25. Section VII.F reports the exact distance at p = 5. Theorem 28 gives the lower bound at p = 7. TrureTuring proves Conjecture 25 for every odd prime and primitive element in D5.S3.Quantum.Information.SingerQuadricQuditDistanceBound.result at revision 837f9c718ae0607cf45876459311ba4677717d22.\n\nKulhandjian 与 Hanzo 在猜想 25 中提出一致上界。第 VII.F 节报告 p = 5 的精确距离，定理 28 给出 p = 7 的下界。TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 的上述 Lean 定理中证明猜想 25 对每个奇素数和每个本原元成立。",
+        "revision": "af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
+        "sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be"
+      },
+      "state": "preparing",
+      "target_digest": "d2f030b03cd7adf99c858b6356a0c9275f2729759322b4fd2a04c3f12f4104d0"
+    }
+  }
 }
