@@ -24,6 +24,30 @@
           "value": "这个上界为整个奇素数射影平面码族提供了重量受控的非平凡逻辑 Pauli 算符。结合匹配的下界即可确定最小距离，例如 p = 7 时可结合预印本的定理 28。"
         }
       },
+      "review": {
+        "boundary_cases": "At p = 3 the threshold is four and the source reports distance three. At p = 5 the reported distance is six. p = 2 is excluded by the odd-prime premise.",
+        "correspondence": {
+          "conclusion": "For every allowed p and primitive element there exists a Pauli vector in S⊥ outside S of weight at most p+1.",
+          "correspondence": "ZMod p and GaloisField p 3 realize the fields. The two row combinations share their coefficients and the signed dot product realizes the symplectic form. Existence of the bounded-weight witness expresses precisely the upper bound on the finite minimum.",
+          "definitions": "The length is p²+p+1. The two cubic trace indicators determine first-column circulants A and MQ, with H = (A | MQ A). The logical representatives are S⊥ minus S for the row space S of H, with Pauli weight counting the union of the Z and X supports.",
+          "hypotheses": "An odd prime p, projective dimension two, and a primitive element of the cubic field extension over the prime field. Primitivity is expressed by multiplicative order p³−1.",
+          "reviewer": "site-review-40MPwHlst4iKiYltlVNQXJwVJKEX0DUtxNch4_cP4Qk",
+          "scope": "Conjecture 25 at all odd primes, including p = 3. Conjecture 24 is the independent binary question and Conjecture 27 is the independent lower bound for p ≥ 5.",
+          "source_statement": "arXiv:2610.02392v1, §VII.F, PDF p. 19, Conjecture 25 (Flagship distance, original), with the construction in §V.A and Appendix A."
+        },
+        "dependencies": "Source §§II.C–E and V.A, Lemma 5, Lemma 8 and Appendix A steps 1–4. The frozen target imports Mathlib finite field trace and matrix circulant definitions. The solution imports the pinned TrureTuring result.",
+        "domains": "Natural primes p greater than two, primitive elements in the cubic finite field, and pairs of functions on Fin(p²+p+1) over ZMod p.",
+        "evidence": {
+          "audit_sha256": "f414c8659abe2cdb881c9f14ee436dc470ec45ff715dfb6d7c3ca0195792e4c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4c030b0d31962ac1a891609972ccabf1d18d6ae71af639178bacd3acb0a648f"
+        },
+        "nonvacuity": "The multiplicative group has a generator at each allowed prime. The canonical construction has positive logical dimension p(p+1)/2, so the finite set of logical representatives is nonempty.",
+        "preparer": "site-publication-af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
+        "reviewer": "site-review-40MPwHlst4iKiYltlVNQXJwVJKEX0DUtxNch4_cP4Qk",
+        "source_sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be",
+        "target_digest": "d2f030b03cd7adf99c858b6356a0c9275f2729759322b4fd2a04c3f12f4104d0"
+      },
       "source": {
         "authors": [
           "Michel Kulhandjian",
@@ -35,7 +59,7 @@
         "revision": "af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
         "sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2f030b03cd7adf99c858b6356a0c9275f2729759322b4fd2a04c3f12f4104d0"
     }
   }

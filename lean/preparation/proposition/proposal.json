@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$ and every primitive",
+      "id": "odd-primes-and-primitive-elements",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : p.Prime), 2 < p →\n    ∀ α : @GaloisField p ⟨hp⟩ 3, orderOf α = p ^ 3 - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n=p^2+p+1$",
+      "id": "projective-plane-and-pauli-space",
+      "lean_fragment": "abbrev SingerDistance25.Index (p : ℕ) := Fin (p ^ 2 + p + 1)\nabbrev SingerDistance25.Pauli (p : ℕ) :=\n  (SingerDistance25.Index p → ZMod p) × (SingerDistance25.Index p → ZMod p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}(\\alpha^i)=0",
+      "id": "singer-trace-indicator",
+      "lean_fragment": "noncomputable def SingerDistance25.tauH {p : ℕ} [Fact p.Prime]\n    (α : GaloisField p 3) : SingerDistance25.Index p → ZMod p := by\n  classical\n  exact fun i => if Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}(\\alpha^{2i})=0",
+      "id": "formal-quadric-trace-indicator",
+      "lean_fragment": "noncomputable def SingerDistance25.tauQ {p : ℕ} [Fact p.Prime]\n    (α : GaloisField p 3) : SingerDistance25.Index p → ZMod p := by\n  classical\n  exact fun i => if Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Over $\\mathbb F_p$, form $A=\\operatorname{circ}(\\tau_H)$, $M_Q=\\operatorname{circ}(\\tau_Q)$ and $H=(A\\mid M_QA)$, with $\\operatorname{circ}(u)_{ij}=u_{(i-j)\\bmod n}$.",
+      "id": "ordered-circulant-blocks",
+      "lean_fragment": "open SingerDistance25 in\nnoncomputable def SingerDistance25.A {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  Matrix.circulant (tauH α)\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.MQ {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  Matrix.circulant (tauQ α)\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.B {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  MQ α * A α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space $S=\\operatorname{rowspan}_{\\mathbb F_p}(H)$ has symplectic orthogonal $S^{\\perp_{\\mathrm{sym}}}$ for the pairing",
+      "id": "stabilizer-and-symplectic-centralizer",
+      "lean_fragment": "open SingerDistance25 in\n/-- Row combinations of the check matrix `(A | B)`. -/\ndef SingerDistance25.stabilizers {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) : Set (Pauli p) :=\n  {v | ∃ c : Index p → ZMod p, v = (Matrix.vecMul c (A α), Matrix.vecMul c (B α))}\n\nopen SingerDistance25 in\ndef SingerDistance25.symp {p : ℕ} (v w : Pauli p) : ZMod p :=\n  dotProduct v.1 w.2 - dotProduct v.2 w.1\n\nopen SingerDistance25 in\ndef SingerDistance25.centralizer {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) : Set (Pauli p) :=\n  {v | ∀ w ∈ stabilizers α, symp v w = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Pauli weight of $(z,x)$ counts the positions $i$ with $z_i\\ne 0$ or $x_i\\ne 0$.",
+      "id": "pauli-support-weight",
+      "lean_fragment": "open SingerDistance25 in\nnoncomputable def SingerDistance25.wt {p : ℕ} (v : Pauli p) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i => v.1 i ≠ 0 ∨ v.2 i ≠ 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, with $S$ the stabilizer row space, there exists a Pauli vector $v\\in S^{\\perp_{\\mathrm{sym}}}\\setminus S$ of Pauli weight at most $p+1$.",
+      "id": "nonstabilizer-witness-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : p.Prime), 2 < p →\n    ∀ α : @GaloisField p ⟨hp⟩ 3, orderOf α = p ^ 3 - 1 →\n      ∃ v : SingerDistance25.Pauli p,\n        v ∈ @SingerDistance25.centralizer p ⟨hp⟩ α ∧\n        v ∉ @SingerDistance25.stabilizers p ⟨hp⟩ α ∧\n        SingerDistance25.wt v ≤ p + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full numbered upper bound at every odd prime and for every primitive choice in the cubic extension.",
+      "credit": "Michel Kulhandjian and Lajos Hanzo formulated Conjecture 25 in 2026. TrureTuring separately proved the full upper bound.",
+      "motivation": "A low-weight nontrivial logical Pauli places a uniform upper bound on the protection attainable by this family of qudit codes.",
+      "statement": "For every odd prime $p$ and every primitive $\\alpha\\in\\mathbb F_{p^3}^{\\times}$, does the Singer–quadric stabilizer code $\\mathcal Q(p,2)$ constructed using $\\alpha$ satisfy\n$$\nd_{\\min}(\\mathcal Q(p,2))\\le p+1?\n$$\nEquivalently, with $S$ the stabilizer row space, there exists a Pauli vector $v\\in S^{\\perp_{\\mathrm{sym}}}\\setminus S$ of Pauli weight at most $p+1$.",
+      "title": "Kulhandjian–Hanzo Conjecture 25 on the distance of odd-prime Singer–quadric qudit codes"
+    },
+    "zh": {
+      "contribution": "目标覆盖编号猜想的完整上界，适用于所有奇素数和三次扩域中的每个本原元。",
+      "credit": "Michel Kulhandjian 与 Lajos Hanzo 于 2026 年提出猜想 25。TrureTuring 给出完整上界的形式化证明。",
+      "motivation": "低重量的非平凡逻辑 Pauli 算符给出这族多能级量子稳定子码的统一距离上界。",
+      "statement": "对每个奇素数 $p$ 和每个本原元 $\\alpha\\in\\mathbb F_{p^3}^{\\times}$，用 $\\alpha$ 构造的 Singer–二次曲面稳定子码 $\\mathcal Q(p,2)$ 是否满足\n$$\nd_{\\min}(\\mathcal Q(p,2))\\le p+1?\n$$\n等价地，设 $S$ 为稳定子行空间，是否存在 Pauli 向量 $v\\in S^{\\perp_{\\mathrm{sym}}}\\setminus S$，其 Pauli 重量至多为 $p+1$？",
+      "title": "奇素数 Singer–二次曲面量子稳定子码的距离（Kulhandjian–Hanzo 猜想 25）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095050-F17A-KulhandjianHanzoSingerQuadricDistance25",
+  "review_scope": {
+    "boundary_cases": "At p = 3 the threshold is four and the source reports distance three. At p = 5 the reported distance is six. p = 2 is excluded by the odd-prime premise.",
+    "correspondence": {
+      "conclusion": "For every allowed p and primitive element there exists a Pauli vector in S⊥ outside S of weight at most p+1.",
+      "correspondence": "ZMod p and GaloisField p 3 realize the fields. The two row combinations share their coefficients and the signed dot product realizes the symplectic form. Existence of the bounded-weight witness expresses precisely the upper bound on the finite minimum.",
+      "definitions": "The length is p²+p+1. The two cubic trace indicators determine first-column circulants A and MQ, with H = (A | MQ A). The logical representatives are S⊥ minus S for the row space S of H, with Pauli weight counting the union of the Z and X supports.",
+      "hypotheses": "An odd prime p, projective dimension two, and a primitive element of the cubic field extension over the prime field. Primitivity is expressed by multiplicative order p³−1.",
+      "reviewer": "site-review-40MPwHlst4iKiYltlVNQXJwVJKEX0DUtxNch4_cP4Qk",
+      "scope": "Conjecture 25 at all odd primes, including p = 3. Conjecture 24 is the independent binary question and Conjecture 27 is the independent lower bound for p ≥ 5.",
+      "source_statement": "arXiv:2610.02392v1, §VII.F, PDF p. 19, Conjecture 25 (Flagship distance, original), with the construction in §V.A and Appendix A."
+    },
+    "dependencies": "Source §§II.C–E and V.A, Lemma 5, Lemma 8 and Appendix A steps 1–4. The frozen target imports Mathlib finite field trace and matrix circulant definitions. The solution imports the pinned TrureTuring result.",
+    "domains": "Natural primes p greater than two, primitive elements in the cubic finite field, and pairs of functions on Fin(p²+p+1) over ZMod p.",
+    "nonvacuity": "The multiplicative group has a generator at each allowed prime. The canonical construction has positive logical dimension p(p+1)/2, so the finite set of logical representatives is nonempty.",
+    "preparer": "site-publication-af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
+    "reviewer": "site-review-40MPwHlst4iKiYltlVNQXJwVJKEX0DUtxNch4_cP4Qk",
+    "source_sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be",
+    "target_digest": "d2f030b03cd7adf99c858b6356a0c9275f2729759322b4fd2a04c3f12f4104d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Kulhandjian",
+      "Lajos Hanzo"
+    ],
+    "locator": "Section VII, PDF p. 19, Conjecture 25 (“Flagship distance, original”). 第 VII 节，PDF 第 19 页，猜想 25（“Flagship distance, original”）。",
+    "path": "README.md",
+    "prior_credit": "Kulhandjian and Hanzo state the uniform upper bound in Conjecture 25. Section VII.F reports the exact distance at p = 5. Theorem 28 gives the lower bound at p = 7. TrureTuring proves Conjecture 25 for every odd prime and primitive element in D5.S3.Quantum.Information.SingerQuadricQuditDistanceBound.result at revision 837f9c718ae0607cf45876459311ba4677717d22.\n\nKulhandjian 与 Hanzo 在猜想 25 中提出一致上界。第 VII.F 节报告 p = 5 的精确距离，定理 28 给出 p = 7 的下界。TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 的上述 Lean 定理中证明猜想 25 对每个奇素数和每个本原元成立。",
+    "revision": "af54e497dd9e3de6b4ea3894ecd06bc0fd0e8bed",
+    "sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be"
+  },
+  "source_digest": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be",
+  "sources": {
+    "README.md": {
+      "sha256": "87d2bfce4980c6a2acc1141f5db51501eef7f06b6396676de3e491d27dc243be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.Trace\nimport Mathlib.LinearAlgebra.Matrix.Circulant\n\n/-!\nThe definitions follow the trace construction in arXiv:2610.02392v1.\nAdapted from TrureTuring's SingerQuadricQuditDistanceBound (Apache-2.0),\nrevision 837f9c718ae0607cf45876459311ba4677717d22.\n-/\n\nabbrev SingerDistance25.Index (p : ℕ) := Fin (p ^ 2 + p + 1)\nabbrev SingerDistance25.Pauli (p : ℕ) :=\n  (SingerDistance25.Index p → ZMod p) × (SingerDistance25.Index p → ZMod p)\n\nnoncomputable def SingerDistance25.tauH {p : ℕ} [Fact p.Prime]\n    (α : GaloisField p 3) : SingerDistance25.Index p → ZMod p := by\n  classical\n  exact fun i => if Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 then 1 else 0\n\nnoncomputable def SingerDistance25.tauQ {p : ℕ} [Fact p.Prime]\n    (α : GaloisField p 3) : SingerDistance25.Index p → ZMod p := by\n  classical\n  exact fun i => if Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0 then 1 else 0\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.A {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  Matrix.circulant (tauH α)\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.MQ {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  Matrix.circulant (tauQ α)\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.B {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) :\n    Matrix (Index p) (Index p) (ZMod p) :=\n  MQ α * A α\n\nopen SingerDistance25 in\n/-- Row combinations of the check matrix `(A | B)`. -/\ndef SingerDistance25.stabilizers {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) : Set (Pauli p) :=\n  {v | ∃ c : Index p → ZMod p, v = (Matrix.vecMul c (A α), Matrix.vecMul c (B α))}\n\nopen SingerDistance25 in\ndef SingerDistance25.symp {p : ℕ} (v w : Pauli p) : ZMod p :=\n  dotProduct v.1 w.2 - dotProduct v.2 w.1\n\nopen SingerDistance25 in\ndef SingerDistance25.centralizer {p : ℕ} [Fact p.Prime] (α : GaloisField p 3) : Set (Pauli p) :=\n  {v | ∀ w ∈ stabilizers α, symp v w = 0}\n\nopen SingerDistance25 in\nnoncomputable def SingerDistance25.wt {p : ℕ} (v : Pauli p) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i => v.1 i ≠ 0 ∨ v.2 i ≠ 0).card\n\n/-- Kulhandjian and Hanzo, arXiv:2610.02392v1, § VII, Conjecture 25. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : p.Prime), 2 < p →\n    ∀ α : @GaloisField p ⟨hp⟩ 3, orderOf α = p ^ 3 - 1 →\n      ∃ v : SingerDistance25.Pauli p,\n        v ∈ @SingerDistance25.centralizer p ⟨hp⟩ α ∧\n        v ∉ @SingerDistance25.stabilizers p ⟨hp⟩ α ∧\n        SingerDistance25.wt v ≤ p + 1\n",
+    "state": "preparing",
+    "target_digest": "d2f030b03cd7adf99c858b6356a0c9275f2729759322b4fd2a04c3f12f4104d0"
+  },
+  "target_id": "proposition"
+}
